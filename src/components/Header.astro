@@ -1,0 +1,34 @@
+---
+const { active = "index.html" } = Astro.props;
+const nav = [
+  {href:"/",label:"Inicio",key:"index.html"},
+  {href:"/servicios",label:"Servicios",key:"servicios.html"},
+  {href:"/proyectos",label:"Proyectos",key:"proyectos.html"},
+  {href:"/contacto",label:"Contacto",key:"contacto.html"}
+];
+---
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl">
+  <div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-lg">
+    <a class="flex items-center gap-space-sm" href="/">
+      <div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center">
+        <span class="material-symbols-outlined text-secondary text-[22px]">terminal</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">CBO <span class="text-secondary">InfoSolutions</span></span>
+        <span class="font-label-technical text-label-technical text-outline leading-tight">SOFTWARE · WEB · REDES</span>
+      </div>
+    </a>
+    <nav class="hidden lg:flex items-center gap-space-lg">
+      {nav.map((n) => (
+        <a href={n.href} class={n.key === active ? "text-primary font-headline-sm transition-colors" : "font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors"}>{n.label}</a>
+      ))}
+    </nav>
+    <a class="hidden sm:inline-flex items-center px-space-md py-space-sm bg-primary-container text-on-primary-container font-headline-sm text-body-sm rounded-lg hover:bg-surface-tint hover:text-on-primary-fixed transition-all" href="/contacto">Cotizar proyecto</a>
+    <button id="menu-btn" aria-label="Menú" class="lg:hidden text-on-surface p-2"><span class="material-symbols-outlined">menu</span></button>
+  </div>
+  <div id="mobile-menu" class="hidden absolute top-20 left-0 right-0 bg-surface-container border-t border-outline-variant/30 flex-col p-4 gap-1">
+    {nav.map((n) => (
+      <a href={n.href} class="block px-3 py-3 rounded-lg text-on-surface hover:bg-surface-container-high">{n.label}</a>
+    ))}
+  </div>
+</header>

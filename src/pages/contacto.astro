@@ -1,0 +1,11 @@
+---
+import Layout from "../layouts/Layout.astro";
+import body from "../html/contacto.html?raw";
+---
+<Layout title="Contacto | CBO InfoSolutions" active="contacto.html">
+  <Fragment set:html={body} />
+</Layout>
+
+<script>
+(function(){var f=document.getElementById("f");function msg(){var t=[].map.call(f.querySelectorAll("input[name=tipo]:checked"),function(x){return x.value}).join(", ")||"Por definir";return "Hola, soy "+f.n.value+(f.e.value?" de "+f.e.value:"")+".\nNecesito: "+t+"\nUrgencia: "+f.u.value+"\nMi caso: "+f.d.value}f.addEventListener("submit",function(e){e.preventDefault();window.open("https://wa.me/50670768536?text="+encodeURIComponent(msg()),"_blank")});document.getElementById("m").onclick=function(){if(!f.reportValidity())return;location.href="mailto:crisbeta0207@gmail.com?subject="+encodeURIComponent("Cotización CBO InfoSolutions")+"&body="+encodeURIComponent(msg())}})()
+</script>
