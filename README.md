@@ -1,7 +1,7 @@
 # CBO InfoSolutions
 
-Sitio web de CBO InfoSolutions: desarrollo de sistemas de gestión, sitios web
-y soporte de redes para empresas de Guanacaste, Costa Rica.
+Sitio web de CBO InfoSolutions: desarrollo de sistemas de gestión, aplicaciones
+y sitios web a medida para empresas de Guanacaste, Costa Rica.
 
 Construido con **Astro** + **Tailwind CSS** + **GSAP** (animaciones con ScrollTrigger).
 
