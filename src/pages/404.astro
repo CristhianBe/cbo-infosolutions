@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+---
+<Layout title="Página no encontrada | CBO InfoSolutions" description="La página que busca no existe.">
+  <section class="max-w-[1440px] mx-auto px-margin py-24 flex flex-col items-center text-center gap-space-md">
+    <span class="font-label-technical text-label-technical text-secondary tracking-widest uppercase">// ERROR 404</span>
+    <h1 class="font-headline-xl text-headline-xl">Esta página no existe</h1>
+    <p class="text-on-surface-variant font-body-lg max-w-xl">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+    <div class="flex flex-wrap justify-center gap-space-md mt-space-md">
+      <a class="inline-flex items-center gap-space-sm px-space-lg py-3.5 bg-primary-container text-on-primary-container font-headline-sm rounded-lg hover:bg-surface-tint hover:text-on-primary-fixed transition-all" href="/"><Icon name="home" class="text-[18px]" /> Ir al inicio</a>
+      <a class="inline-flex items-center px-space-lg py-3.5 bg-surface-container-high text-secondary font-headline-sm rounded-lg hover:bg-surface-container-highest transition-all" href="/contacto">Contacto</a>
+    </div>
+  </section>
+</Layout>

@@ -3,6 +3,7 @@ const { active = "index.html" } = Astro.props;
 const nav = [
   {href:"/",label:"Inicio",key:"index.html"},
   {href:"/servicios",label:"Servicios",key:"servicios.html"},
+  {href:"/brasa",label:"Brasa",key:"brasa"},
   {href:"/proyectos",label:"Proyectos",key:"proyectos.html"},
   {href:"/contacto",label:"Contacto",key:"contacto.html"}
 ];
@@ -11,7 +12,7 @@ const nav = [
   <div class="h-20 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-lg">
     <a class="flex items-center gap-space-sm" href="/">
       <div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center">
-        <span class="material-symbols-outlined text-secondary text-[22px]">terminal</span>
+        <svg class="text-secondary text-[22px] inline-block shrink-0" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM8 10l3 2-3 2M13 15h3"/></svg>
       </div>
       <div class="flex flex-col">
         <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">CBO <span class="text-secondary">InfoSolutions</span></span>
@@ -24,7 +25,7 @@ const nav = [
       ))}
     </nav>
     <a class="hidden sm:inline-flex items-center px-space-md py-space-sm bg-primary-container text-on-primary-container font-headline-sm text-body-sm rounded-lg hover:bg-surface-tint hover:text-on-primary-fixed transition-all" href="/contacto">Cotizar proyecto</a>
-    <button id="menu-btn" aria-label="Menú" class="lg:hidden text-on-surface p-2"><span class="material-symbols-outlined">menu</span></button>
+    <button id="menu-btn" aria-label="Menú" class="lg:hidden text-on-surface p-2"><svg class=" text-[24px] inline-block shrink-0" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div id="mobile-menu" class="hidden absolute top-20 left-0 right-0 bg-surface-container border-t border-outline-variant/30 flex-col p-4 gap-1">
     {nav.map((n) => (

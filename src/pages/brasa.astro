@@ -1,0 +1,157 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+
+const whatsapp = "https://wa.me/50670768536?text=" + encodeURIComponent("Hola, me interesa una demostración de Brasa para mi restaurante.");
+
+const roles = [
+  {
+    kicker: "Salonero",
+    title: "Pedidos en segundos, desde la mesa",
+    text: "El mapa de mesas muestra qué está libre, cuánto lleva cada cuenta y qué mesas esperan más de la cuenta. Cada platillo se pide con sus opciones: término de la carne, extras con precio y “sin cebolla”.",
+    points: ["Opciones y notas para cocina en cada platillo", "Avisa en la mesa cuando un plato está listo", "Pre-cuenta impresa, dividida entre las personas"],
+    image: "/img/brasa/pedido.webp",
+    alt: "Pantalla de pedido de Brasa con el menú y la cuenta de la mesa",
+  },
+  {
+    kicker: "Cocina y barra",
+    title: "El riel de comandas, digital",
+    text: "Cada comanda llega en uno o dos segundos y cuelga en el riel con su reloj. Se pone amarilla a los 10 minutos y roja a los 20, para que ninguna mesa se quede esperando.",
+    points: ["Cada plato pasa de “en fuego” a “listo” con un toque", "Cocina y barra separadas", "Campana de aviso e impresión automática opcional"],
+    image: "/img/brasa/cocina.webp",
+    alt: "Pantalla de cocina de Brasa con comandas y tiempos de espera",
+  },
+  {
+    kicker: "Caja",
+    title: "Cobrar sin calculadora",
+    text: "Todas las cuentas abiertas en una lista. Servicio del 10 % e IVA calculados solos, efectivo con vuelto, tarjeta, SINPE Móvil o transferencia, y la mesa queda libre al pagar.",
+    points: ["Cuentas divididas en partes iguales o por platillo", "Pedidos para llevar sin cargo de servicio", "Cierre de caja con sobrante o faltante"],
+    image: "/img/brasa/caja.webp",
+    alt: "Pantalla de caja de Brasa cobrando una cuenta con vuelto",
+  },
+];
+
+const features = [
+  { icon: "bolt", title: "Tiempo real", text: "Salonero, cocina y caja ven los cambios al instante." },
+  { icon: "wifi_off", title: "Funciona sin internet", text: "Si se cae la conexión, el salonero sigue anotando y todo se envía al volver." },
+  { icon: "devices", title: "Tablets y celulares", text: "Funciona en el navegador y se instala como app, sin tiendas." },
+  { icon: "print", title: "Tiquetes impresos", text: "Comandas, pre-cuentas y tiquetes de venta en impresoras térmicas." },
+  { icon: "card", title: "Todos los pagos", text: "Efectivo, tarjeta, SINPE Móvil y transferencia, combinados si hace falta." },
+  { icon: "chart", title: "Reportes para el dueño", text: "Ventas, platillos más vendidos y ventas por salonero, desde cualquier lugar." },
+  { icon: "users", title: "Personal con PIN", text: "Cada persona entra con su código y ve solo su pantalla." },
+  { icon: "shield", title: "Datos seguros", text: "Cada restaurante ve solo su información, con respaldo diario." },
+];
+
+const steps = [
+  { n: "01", title: "Demostración", text: "Le mostramos Brasa en su restaurante, con su propio menú." },
+  { n: "02", title: "Configuración", text: "Cargamos platillos, precios, mesas y su personal." },
+  { n: "03", title: "A trabajar", text: "Capacitamos al equipo y lo acompañamos los primeros días." },
+];
+---
+<Layout
+  title="Brasa | Sistema de comandas, cocina y caja para restaurantes"
+  description="Brasa conecta al salonero, la cocina y la caja en tiempo real. Pedidos desde la tablet, pantalla de cocina, cobro con SINPE y reportes de ventas. Hecho en Costa Rica."
+  active="brasa"
+  image="/og-brasa.png"
+>
+  <section class="relative overflow-hidden bg-gradient-to-b from-surface-container-lowest via-surface to-surface-container-low px-margin py-space-xl lg:py-24">
+    <div class="absolute -top-32 right-0 w-[28rem] h-[28rem] bg-[#ff5a1f]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-gutter items-center relative z-10">
+      <div class="lg:col-span-5 flex flex-col gap-space-lg">
+        <span class="inline-flex w-fit items-center gap-2 px-3 py-1.5 rounded-full bg-[#ff5a1f]/15 text-[#ff8a3d] font-label-technical text-label-technical uppercase tracking-wide"><Icon name="flame" class="text-[16px]" /> Sistema para restaurantes</span>
+        <h1 class="font-display-hero-mobile lg:font-display-hero text-4xl lg:text-[56px] lg:leading-[64px] font-extrabold tracking-tight">Comandas, cocina y caja <span class="text-[#ff8a3d]">en una sola app.</span></h1>
+        <p class="text-body-lg text-on-surface-variant max-w-xl">El salonero toma el pedido en la tablet, la cocina lo recibe al instante y la caja cobra sin errores. Usted ve las ventas del día desde su celular.</p>
+        <div class="flex flex-wrap gap-space-md">
+          <a class="inline-flex items-center justify-center gap-space-sm px-space-lg py-3.5 rounded-lg bg-[#ff5a1f] text-[#17130f] font-headline-sm hover:bg-[#ff8a3d] transition-colors" href={whatsapp} target="_blank" rel="noopener">Agendar una demostración <Icon name="arrow_forward" class="text-[18px]" /></a>
+          <a class="inline-flex items-center justify-center gap-space-sm px-space-lg py-3.5 rounded-lg bg-surface-container-high text-secondary font-headline-sm hover:bg-surface-container-highest transition-colors" href="/brasa/Brasa-Presentacion.pdf" download><Icon name="download" class="text-[18px]" /> Presentación (PDF)</a>
+        </div>
+        <span class="font-label-technical text-label-technical text-outline uppercase tracking-widest">Hecho en Liberia, Guanacaste</span>
+      </div>
+      <div class="lg:col-span-7 relative">
+        <img src="/img/brasa/mesas.webp" alt="Mapa de mesas de Brasa en una tablet" width="1600" height="1000" class="w-full rounded-xl shadow-2xl ring-1 ring-white/10" />
+        <img src="/img/brasa/cel-cuenta.webp" alt="Cuenta de una mesa en el celular del salonero" width="600" height="1300" class="hidden sm:block absolute -bottom-10 -left-6 w-[26%] rounded-2xl shadow-2xl ring-4 ring-surface" />
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1440px] mx-auto px-margin py-space-xl">
+    <span class="font-label-technical text-label-technical text-secondary tracking-widest uppercase">// POR QUÉ BRASA</span>
+    <div class="flex flex-col gap-space-sm mb-space-xl">
+      <h2 class="font-headline-xl text-headline-xl">Menos errores. Más mesas atendidas.</h2>
+      <p class="text-on-surface-variant font-body-lg max-w-2xl">Las comandas en papel se pierden, se leen mal y no dicen cuánto tiempo lleva esperando una mesa. Brasa conecta a todo el equipo en la misma pantalla.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      {features.map((feature) => (
+        <div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-sm">
+          <div class="w-11 h-11 rounded-lg bg-[#ff5a1f]/15 text-[#ff8a3d] flex items-center justify-center"><Icon name={feature.icon} class="text-[22px]" /></div>
+          <h3 class="font-headline-sm text-headline-sm">{feature.title}</h3>
+          <p class="text-on-surface-variant text-body-sm">{feature.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {roles.map((role, index) => (
+    <section class="max-w-[1440px] mx-auto px-margin py-space-xl">
+      <div class="grid lg:grid-cols-12 gap-gutter items-center">
+        <div class={`lg:col-span-5 flex flex-col gap-space-md ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+          <span class="font-label-technical text-label-technical text-[#ff8a3d] tracking-widest uppercase">// {role.kicker}</span>
+          <h2 class="font-headline-xl text-headline-xl">{role.title}</h2>
+          <p class="text-on-surface-variant font-body-lg">{role.text}</p>
+          <ul class="flex flex-col gap-2">
+            {role.points.map((point) => (
+              <li class="flex gap-2 text-on-surface-variant"><Icon name="check_circle" class="text-tertiary text-[18px] mt-[3px]" />{point}</li>
+            ))}
+          </ul>
+        </div>
+        <div class={`lg:col-span-7 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
+          <img src={role.image} alt={role.alt} width="1600" height="1000" loading="lazy" class="w-full rounded-xl shadow-2xl ring-1 ring-white/10" />
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="max-w-[1440px] mx-auto px-margin py-space-xl">
+    <div class="grid lg:grid-cols-12 gap-gutter items-center">
+      <div class="lg:col-span-4 flex flex-col gap-space-md">
+        <span class="font-label-technical text-label-technical text-[#ff8a3d] tracking-widest uppercase">// Panel del dueño</span>
+        <h2 class="font-headline-xl text-headline-xl">Su negocio en números</h2>
+        <p class="text-on-surface-variant font-body-lg">Ventas, tiquete promedio, platillos más vendidos, ventas por salonero y por forma de pago, en el rango de fechas que elija. También administra el menú, los precios, las mesas y su personal.</p>
+      </div>
+      <div class="lg:col-span-8">
+        <img src="/img/brasa/reportes.webp" alt="Reportes de ventas en el panel del dueño de Brasa" width="1600" height="900" loading="lazy" class="w-full rounded-xl shadow-2xl ring-1 ring-white/10" />
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1440px] mx-auto px-margin py-space-xl">
+    <span class="font-label-technical text-label-technical text-secondary tracking-widest uppercase">// CÓMO EMPEZAR</span>
+    <div class="flex flex-col gap-space-sm mb-space-xl">
+      <h2 class="font-headline-xl text-headline-xl">Empezar es fácil</h2>
+      <p class="text-on-surface-variant font-body-lg max-w-2xl">Use las tablets o celulares que ya tiene. La impresora térmica es opcional.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-gutter">
+      {steps.map((step) => (
+        <div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-sm">
+          <span class="font-headline-xl text-headline-xl text-[#ff8a3d]">{step.n}</span>
+          <h3 class="font-headline-md text-headline-md">{step.title}</h3>
+          <p class="text-on-surface-variant">{step.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-[1440px] mx-auto px-margin py-space-xl">
+    <div class="rounded-xl bg-surface-container p-space-xl flex flex-col lg:flex-row items-center justify-between gap-space-lg relative overflow-hidden">
+      <div class="absolute -left-20 -bottom-24 w-72 h-72 bg-[#ff5a1f]/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10">
+        <h2 class="font-headline-lg text-headline-lg">¿Le mostramos Brasa en su restaurante?</h2>
+        <p class="text-on-surface-variant mt-2">Demostración sin compromiso, con su menú. Desde Liberia, Guanacaste.</p>
+      </div>
+      <div class="flex flex-wrap gap-space-md relative z-10">
+        <a class="inline-flex items-center gap-space-sm px-space-lg py-3.5 rounded-lg bg-[#ff5a1f] text-[#17130f] font-headline-sm hover:bg-[#ff8a3d] transition-colors" href={whatsapp} target="_blank" rel="noopener"><Icon name="chat" class="text-[18px]" /> Escribir por WhatsApp</a>
+        <a class="inline-flex items-center px-space-lg py-3.5 rounded-lg bg-surface-container-high text-secondary font-headline-sm hover:bg-surface-container-highest transition-colors" href="/contacto">Otro medio de contacto</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -23,7 +23,7 @@ npm run preview    # previsualiza el build
 src/
   components/   Header, Footer (reutilizables en todas las páginas)
   layouts/      Layout.astro (plantilla base: head, fuentes, scripts)
-  pages/        index, servicios, proyectos, contacto  (una ruta por archivo)
+  pages/        index, servicios, brasa, proyectos, contacto y 404 (una ruta por archivo)
   scripts/      animations.js (GSAP + menú móvil)
   styles/       global.css (Tailwind)
 public/         favicon y archivos estáticos
