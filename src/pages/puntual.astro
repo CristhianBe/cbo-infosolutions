@@ -1,0 +1,167 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+
+const whatsapp = "https://wa.me/50670768536?text=" + encodeURIComponent("Hola, me interesa Puntual, la agenda en línea para mi negocio.");
+
+const rubros = ["Barberías", "Salones de belleza", "Uñas y pestañas", "Spa y masajes", "Veterinarias", "Odontología", "Consultorios", "Fisioterapia", "Talleres y lavacar", "Clases y tutorías"];
+
+const sections = [
+  {
+    kicker: "Para sus clientes",
+    title: "Reservan solos, a cualquier hora",
+    text: "Desde su enlace en Instagram o WhatsApp, el cliente elige el servicio, con quién, el día y la hora. Solo ve horas realmente libres y no necesita crear cuenta ni instalar nada.",
+    points: ["Confirmación al instante, con botón para agregarla al calendario", "Puede confirmar que llega, cambiar la hora o cancelar desde su enlace", "Lista de espera si el día que quiere está lleno"],
+    image: "/img/puntual/horas.webp",
+    alt: "Página de reservas de Puntual mostrando días y horas libres",
+  },
+  {
+    kicker: "Para recepción",
+    title: "La agenda del día, en tiempo real",
+    text: "Cada profesional tiene su columna. Cuando alguien reserva en línea, suena en la tablet y la cita aparece al momento. Agendar a mano, mover una cita o marcar “llegó” toma un toque.",
+    points: ["Clientes con historial y notas: alergias, preferencias, su mascota", "Cada profesional puede ver solo su propia agenda", "Días libres, feriados y turno partido sin enredos"],
+    image: "/img/puntual/agenda.webp",
+    alt: "Agenda del día de Puntual con columnas por profesional",
+  },
+  {
+    kicker: "Menos ausencias",
+    title: "Recordatorios por WhatsApp de un toque",
+    text: "La lista de las citas de mañana, con el mensaje ya escrito para cada cliente. Se abre el chat, se envía y listo. El cliente confirma su asistencia desde el enlace que va en el mensaje.",
+    points: ["Sin pagar por mensaje: sale del WhatsApp del negocio", "Recordatorio por correo automático si el cliente dejó su correo", "Adelanto por SINPE Móvil en los servicios que usted elija"],
+    image: "/img/puntual/recordatorios.webp",
+    alt: "Recordatorios de las citas de mañana listos para enviar por WhatsApp",
+  },
+];
+
+const features = [
+  { icon: "globe", title: "Reservas 24/7", text: "Su página de reservas trabaja aunque el local esté cerrado." },
+  { icon: "bell", title: "Aviso al instante", text: "Las reservas en línea suenan y aparecen en la agenda al momento." },
+  { icon: "chat", title: "WhatsApp sin costo extra", text: "Recordatorios y avisos desde el WhatsApp del negocio." },
+  { icon: "card", title: "Adelantos por SINPE", text: "Para los servicios que lo necesiten. Recepción marca cuando llega." },
+  { icon: "queue", title: "Lista de espera", text: "Si alguien cancela, avisa a quien esperaba ese día." },
+  { icon: "users", title: "Clientes con historial", text: "Visitas, ausencias y notas de cada cliente." },
+  { icon: "chart", title: "Reportes", text: "Citas, ingresos, % de ausencias y servicios más pedidos." },
+  { icon: "link", title: "Enlace y código QR", text: "Para Instagram, WhatsApp y el mostrador, con textos listos." },
+];
+
+const steps = [
+  { n: "01", title: "Creamos su agenda", text: "Cargamos servicios, precios, su equipo y el horario de cada persona." },
+  { n: "02", title: "Comparte su enlace", text: "En Instagram, WhatsApp y un QR en el mostrador. Los clientes reservan solos." },
+  { n: "03", title: "Atiende sin enredos", text: "Recepción y cada profesional ven la agenda en la tablet o el celular." },
+];
+---
+<Layout
+  title="Puntual | Agenda en línea y reservas de citas"
+  description="Puntual es la agenda en línea para barberías, salones, veterinarias, consultorios y cualquier negocio con citas. Reservas 24/7, recordatorios por WhatsApp y adelantos por SINPE. Hecho en Costa Rica."
+  active="puntual"
+  image="/og-puntual.png"
+>
+  <section class="relative overflow-hidden bg-gradient-to-b from-surface-container-lowest via-surface to-surface-container-low px-margin py-space-xl lg:py-24">
+    <div class="absolute -top-32 right-0 w-[28rem] h-[28rem] bg-[#1f7a6d]/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-gutter items-center relative z-10">
+      <div class="lg:col-span-6 flex flex-col gap-space-lg">
+        <span class="inline-flex w-fit items-center gap-2 px-3 py-1.5 rounded-full bg-[#1f7a6d]/20 text-[#5cc2b0] font-label-technical text-label-technical uppercase tracking-wide"><Icon name="calendar" class="text-[16px]" /> Agenda en línea para cualquier negocio</span>
+        <h1 class="font-display-hero-mobile lg:font-display-hero text-4xl lg:text-[56px] lg:leading-[64px] font-extrabold tracking-tight">Sus clientes reservan solos. <span class="text-[#5cc2b0]">Usted solo atiende.</span></h1>
+        <p class="text-body-lg text-on-surface-variant max-w-xl">Puntual le da a su negocio un enlace de reservas y una agenda en tiempo real. Menos mensajes de “¿tiene espacio?”, menos clientes que no llegan y todo el equipo en la misma página.</p>
+        <div class="flex flex-wrap gap-space-md">
+          <a class="inline-flex items-center justify-center gap-space-sm px-space-lg py-3.5 rounded-lg bg-[#1f7a6d] text-white font-headline-sm hover:bg-[#268c7d] transition-colors" href={whatsapp} target="_blank" rel="noopener">Quiero Puntual en mi negocio <Icon name="arrow_forward" class="text-[18px]" /></a>
+          <a class="inline-flex items-center justify-center gap-space-sm px-space-lg py-3.5 rounded-lg bg-surface-container-high text-secondary font-headline-sm hover:bg-surface-container-highest transition-colors" href="#funciones">Ver funciones</a>
+        </div>
+        <span class="font-label-technical text-label-technical text-outline uppercase tracking-widest">Hecho en Liberia, Guanacaste</span>
+      </div>
+      <div class="lg:col-span-6 relative flex justify-center lg:justify-end gap-4">
+        <img src="/img/puntual/cel-servicios.webp" alt="Página de reservas de Puntual en el celular: lista de servicios" width="600" height="1298" class="hidden sm:block w-[38%] rounded-[2rem] shadow-2xl ring-4 ring-surface-container-high translate-y-10" />
+        <img src="/img/puntual/cel-confirmada.webp" alt="Cita confirmada en Puntual con botones para confirmar, agregar al calendario y escribir al negocio" width="600" height="1298" class="w-[62%] sm:w-[42%] rounded-[2rem] shadow-2xl ring-4 ring-surface-container-high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-outline-variant/30 bg-surface-container-lowest py-space-md overflow-hidden" aria-label="Rubros">
+    <div class="max-w-[1440px] mx-auto px-margin flex flex-wrap justify-center gap-x-6 gap-y-2">
+      {rubros.map((r) => (
+        <span class="font-label-technical text-label-technical uppercase tracking-wide text-on-surface-variant flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#5cc2b0]"></span>{r}</span>
+      ))}
+    </div>
+  </section>
+
+  {sections.map((s, index) => (
+    <section class="max-w-[1440px] mx-auto px-margin py-space-xl">
+      <div class="grid lg:grid-cols-12 gap-gutter items-center">
+        <div class={`lg:col-span-5 flex flex-col gap-space-md ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+          <span class="font-label-technical text-label-technical text-[#5cc2b0] tracking-widest uppercase">// {s.kicker}</span>
+          <h2 class="font-headline-xl text-headline-xl">{s.title}</h2>
+          <p class="text-on-surface-variant font-body-lg">{s.text}</p>
+          <ul class="flex flex-col gap-2">
+            {s.points.map((point) => (
+              <li class="flex gap-2 text-on-surface-variant"><Icon name="check_circle" class="text-tertiary text-[18px] mt-[3px]" />{point}</li>
+            ))}
+          </ul>
+        </div>
+        <div class={`lg:col-span-7 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
+          <img src={s.image} alt={s.alt} width="1600" height="1000" loading="lazy" class="w-full rounded-xl shadow-2xl ring-1 ring-white/10" />
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section id="funciones" class="max-w-[1440px] mx-auto px-margin py-space-xl scroll-mt-24">
+    <span class="font-label-technical text-label-technical text-secondary tracking-widest uppercase">// FUNCIONES</span>
+    <div class="flex flex-col gap-space-sm mb-space-xl">
+      <h2 class="font-headline-xl text-headline-xl">Todo lo que necesita un negocio con citas</h2>
+      <p class="text-on-surface-variant font-body-lg max-w-2xl">Funciona en el navegador del celular, la tablet o la compu. La agenda se instala como app en la tablet de recepción.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+      {features.map((f) => (
+        <div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-sm">
+          <div class="w-11 h-11 rounded-lg bg-[#1f7a6d]/20 text-[#5cc2b0] flex items-center justify-center"><Icon name={f.icon} class="text-[22px]" /></div>
+          <h3 class="font-headline-sm text-headline-sm">{f.title}</h3>
+          <p class="text-on-surface-variant text-body-sm">{f.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-[1440px] mx-auto px-margin py-space-xl">
+    <div class="grid lg:grid-cols-12 gap-gutter items-center">
+      <div class="lg:col-span-4 flex flex-col gap-space-md">
+        <span class="font-label-technical text-label-technical text-[#5cc2b0] tracking-widest uppercase">// Panel del dueño</span>
+        <h2 class="font-headline-xl text-headline-xl">Su negocio en números</h2>
+        <p class="text-on-surface-variant font-body-lg">Citas, ingresos, porcentaje de clientes que no llegan y de reservas en línea, servicios más pedidos y resultados por profesional. También administra servicios, precios, horarios y su equipo.</p>
+      </div>
+      <div class="lg:col-span-8">
+        <img src="/img/puntual/reportes.webp" alt="Reportes de citas e ingresos en el panel del dueño de Puntual" width="1600" height="1000" loading="lazy" class="w-full rounded-xl shadow-2xl ring-1 ring-white/10" />
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1440px] mx-auto px-margin py-space-xl">
+    <span class="font-label-technical text-label-technical text-secondary tracking-widest uppercase">// CÓMO EMPEZAR</span>
+    <div class="flex flex-col gap-space-sm mb-space-xl">
+      <h2 class="font-headline-xl text-headline-xl">Listo en una tarde</h2>
+      <p class="text-on-surface-variant font-body-lg max-w-2xl">Sin contratos largos y con precio en colones. Le ayudamos a configurarlo todo.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-gutter">
+      {steps.map((step) => (
+        <div class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-sm">
+          <span class="font-headline-xl text-headline-xl text-[#5cc2b0]">{step.n}</span>
+          <h3 class="font-headline-md text-headline-md">{step.title}</h3>
+          <p class="text-on-surface-variant">{step.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-[1440px] mx-auto px-margin py-space-xl">
+    <div class="rounded-xl bg-surface-container p-space-xl flex flex-col lg:flex-row items-center justify-between gap-space-lg relative overflow-hidden">
+      <div class="absolute -left-20 -bottom-24 w-72 h-72 bg-[#1f7a6d]/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10">
+        <h2 class="font-headline-lg text-headline-lg">¿Lo probamos en su negocio?</h2>
+        <p class="text-on-surface-variant mt-2">Le armamos su agenda con sus servicios y su equipo, sin compromiso.</p>
+      </div>
+      <div class="flex flex-wrap gap-space-md relative z-10">
+        <a class="inline-flex items-center gap-space-sm px-space-lg py-3.5 rounded-lg bg-[#1f7a6d] text-white font-headline-sm hover:bg-[#268c7d] transition-colors" href={whatsapp} target="_blank" rel="noopener"><Icon name="chat" class="text-[18px]" /> Escribir por WhatsApp</a>
+        <a class="inline-flex items-center px-space-lg py-3.5 rounded-lg bg-surface-container-high text-secondary font-headline-sm hover:bg-surface-container-highest transition-colors" href="/contacto">Otro medio de contacto</a>
+      </div>
+    </div>
+  </section>
+</Layout>
